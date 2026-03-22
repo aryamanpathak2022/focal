@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focal - Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Noise texture overlay -->
+    <div class="noise-overlay"></div>
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-section">
+          <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <line x1="12" y1="1" x2="12" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="20" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="1" y1="12" x2="4" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h1 class="wordmark">FOCAL</h1>
+            <p class="tagline">your attention, accounted for</p>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="date-range-picker">
+          <button class="range-btn active" data-range="7">7D</button>
+          <button class="range-btn" data-range="30">30D</button>
+          <button class="range-btn" data-range="90">90D</button>
+          <button class="range-btn" data-range="365">All</button>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Hero Stats -->
+    <section class="hero-stats">
+      <div class="stat-tile">
+        <span class="stat-label">TOTAL FOCUSED TIME</span>
+        <span class="stat-value" id="totalTime">0h 0m</span>
+        <span class="stat-delta" id="totalTimeDelta"></span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">DAILY AVERAGE</span>
+        <span class="stat-value" id="dailyAvg">0h 0m</span>
+        <span class="stat-delta" id="dailyAvgDelta"></span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">LONGEST DAY</span>
+        <span class="stat-value" id="longestDay">0h 0m</span>
+        <span class="stat-delta" id="longestDayLabel"></span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">ACTIVE DAYS</span>
+        <span class="stat-value" id="activeDays">0 / 0</span>
+        <span class="stat-delta"></span>
+      </div>
+    </section>
+    
+    <!-- Heatmap Section -->
+    <section class="heatmap-section">
+      <h2 class="section-title">ACTIVITY HEATMAP</h2>
+      <div class="heatmap-container">
+        <div class="heatmap-months" id="heatmapMonths"></div>
+        <div class="heatmap-wrapper">
+          <div class="heatmap-days" id="heatmapDays"></div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span class="legend-label">Less</span>
+          <div class="legend-cells">
+            <div class="legend-cell level-0"></div>
+            <div class="legend-cell level-1"></div>
+            <div class="legend-cell level-2"></div>
+            <div class="legend-cell level-3"></div>
+            <div class="legend-cell level-4"></div>
+          </div>
+          <span class="legend-label">More</span>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Bar Chart Section -->
+    <section class="chart-section">
+      <h2 class="section-title">DAILY BREAKDOWN</h2>
+      <div class="bar-chart-container">
+        <div class="bar-chart" id="barChart"></div>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </section>
+    
+    <!-- Site Breakdown Table -->
+    <section class="table-section">
+      <h2 class="section-title">SITE BREAKDOWN</h2>
+      <div class="table-container">
+        <table class="data-table" id="siteTable">
+          <thead>
+            <tr>
+              <th data-sort="label">Site</th>
+              <th data-sort="totalMs" class="sorted-desc">Total Time</th>
+              <th data-sort="dailyAvg">Daily Avg</th>
+              <th data-sort="sessionCount">Sessions</th>
+              <th data-sort="avgSession">Avg Session</th>
+              <th data-sort="bestDay">Best Day</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody id="siteTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+    
+    <!-- Hourly Heatmap -->
+    <section class="heatmap-section">
+      <h2 class="section-title">WHEN DO YOU WORK?</h2>
+      <div class="hourly-heatmap-container">
+        <div class="hourly-labels" id="hourlyLabels"></div>
+        <div class="hourly-grid" id="hourlyGrid"></div>
+      </div>
+      <div class="heatmap-legend">
+        <span class="legend-label">Less</span>
+        <div class="legend-cells">
+          <div class="legend-cell level-0"></div>
+          <div class="legend-cell level-1"></div>
+          <div class="legend-cell level-2"></div>
+          <div class="legend-cell level-3"></div>
+          <div class="legend-cell level-4"></div>
+        </div>
+        <span class="legend-label">More</span>
+      </div>
+    </section>
+    
+    <!-- Recent Sessions -->
+    <section class="sessions-section">
+      <h2 class="section-title">RECENT SESSIONS</h2>
+      <div class="sessions-table-container">
+        <table class="sessions-table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Site</th>
+              <th>Duration</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody id="sessionsBody"></tbody>
+        </table>
+      </div>
+    </section>
+    
+    <!-- Streak & Badges -->
+    <section class="streak-section">
+      <h2 class="section-title">STREAK & MILESTONES</h2>
+      <div class="streak-container">
+        <div class="streak-card">
+          <span class="streak-value" id="currentStreak">0</span>
+          <span class="streak-label">Day Streak</span>
+        </div>
+        <div class="streak-card">
+          <span class="streak-value" id="longestStreak">0</span>
+          <span class="streak-label">Longest Streak</span>
+        </div>
+        <div class="badges-container" id="badgesContainer"></div>
+      </div>
+    </section>
+  </div>
+  
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

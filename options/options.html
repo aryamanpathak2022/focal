@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focal - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- Header -->
+    <header class="header">
+      <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="1" x2="12" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="20" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="12" x2="4" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="20" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1 class="wordmark">FOCAL</h1>
+      <span class="version">v1.0.0</span>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tracked Sites Section -->
+      <section class="section">
+        <h2 class="section-title">TRACKED SITES</h2>
+        
+        <!-- Add Site Form -->
+        <div class="add-site-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="siteDomain">Domain</label>
+              <input type="text" id="siteDomain" placeholder="github.com">
+            </div>
+            <div class="form-group">
+              <label for="siteLabel">Label</label>
+              <input type="text" id="siteLabel" placeholder="GitHub">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="siteCategory">Category</label>
+              <select id="siteCategory">
+                <option value="deep-work">Deep Work</option>
+                <option value="learning">Learning</option>
+                <option value="communication">Communication</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label id="siteColorLabel">Color</label>
+              <div class="color-picker" id="colorPicker" role="radiogroup" aria-labelledby="siteColorLabel"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="addSiteBtn">ADD SITE</button>
+        </div>
+        
+        <!-- Sites Table -->
+        <div class="sites-table-container">
+          <table class="sites-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Label</th>
+                <th>Category</th>
+                <th>Color</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="sitesTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="sitesEmptyState">
+            No sites tracked yet. Add your first site above.
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tracking Preferences Section -->
+      <section class="section">
+        <h2 class="section-title">TRACKING PREFERENCES</h2>
+        
+        <div class="settings-group">
+          <div class="setting-item">
+            <div class="setting-info">
+              <label for="idleThreshold" id="idleThresholdLabel">Idle Threshold</label>
+              <span class="setting-desc" id="idleThresholdDesc">Stop tracking after this period of inactivity</span>
+            </div>
+            <div class="setting-control">
+              <input type="range" id="idleThreshold" min="30" max="300" step="30" value="60" aria-labelledby="idleThresholdLabel" aria-describedby="idleThresholdDesc">
+              <span class="range-value" id="idleThresholdValue">60s</span>
+            </div>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <label for="dailyGoal" id="dailyGoalLabel">Daily Goal</label>
+              <span class="setting-desc" id="dailyGoalDesc">Your daily focused time target</span>
+            </div>
+            <div class="setting-control">
+              <input type="number" id="dailyGoal" min="0.5" max="16" step="0.5" value="4" aria-labelledby="dailyGoalLabel" aria-describedby="dailyGoalDesc">
+              <span class="range-value">hours</span>
+            </div>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <label for="matchSubdomains" id="matchSubdomainsLabel">Match Subdomains</label>
+              <span class="setting-desc" id="matchSubdomainsDesc">Track all subdomains of tracked sites</span>
+            </div>
+            <div class="setting-control">
+              <label class="toggle">
+                <input type="checkbox" id="matchSubdomains" checked aria-labelledby="matchSubdomainsLabel" aria-describedby="matchSubdomainsDesc">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <label for="trackMedia" id="trackMediaLabel">Track Media Activity</label>
+              <span class="setting-desc" id="trackMediaDesc">Count video/audio playback as activity</span>
+            </div>
+            <div class="setting-control">
+              <label class="toggle">
+                <input type="checkbox" id="trackMedia" aria-labelledby="trackMediaLabel" aria-describedby="trackMediaDesc">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Data Management Section -->
+      <section class="section">
+        <h2 class="section-title">DATA MANAGEMENT</h2>
+        
+        <div class="data-actions">
+          <div class="action-row">
+            <div class="action-info">
+              <label>Export Data</label>
+              <span class="action-desc">Download all your data as JSON</span>
+            </div>
+            <button class="btn btn-secondary" id="exportBtn">EXPORT</button>
+          </div>
+          
+          <div class="action-row">
+            <div class="action-info">
+              <label>Import Data</label>
+              <span class="action-desc">Import data from a JSON file</span>
+            </div>
+            <button class="btn btn-secondary" id="importBtn" type="button">IMPORT</button>
+            <input type="file" id="importFile" class="sr-only" accept=".json" aria-label="Import data file">
+          </div>
+          
+          <div class="action-row">
+            <div class="action-info">
+              <label>Rebuild Aggregates</label>
+              <span class="action-desc">Re-calculate daily totals from raw sessions</span>
+            </div>
+            <button class="btn btn-secondary" id="rebuildBtn">REBUILD</button>
+          </div>
+          
+          <div class="action-row danger">
+            <div class="action-info">
+              <label>Clear All Data</label>
+              <span class="action-desc">Permanently delete all tracked data</span>
+            </div>
+            <button class="btn btn-danger" id="clearBtn">CLEAR ALL</button>
+          </div>
+        </div>
+        
+        <!-- Clear Confirmation -->
+        <div class="confirm-dialog" id="clearConfirm" role="dialog" aria-modal="true" aria-labelledby="clearConfirmTitle" aria-describedby="clearConfirmDesc">
+          <p id="clearConfirmTitle">Type <strong>DELETE</strong> to confirm:</p>
+          <span class="sr-only" id="clearConfirmDesc">This action permanently deletes all tracked data.</span>
+          <input type="text" id="clearConfirmInput" placeholder="DELETE">
+          <button class="btn btn-danger" id="clearConfirmBtn" disabled>CONFIRM</button>
+          <button class="btn btn-secondary" id="clearCancelBtn">CANCEL</button>
+        </div>
+        
+        <!-- Storage Usage -->
+        <div class="storage-usage">
+          <span>Storage: <strong id="storageUsage">0 MB</strong> of 10 MB</span>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
